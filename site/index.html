@@ -205,7 +205,7 @@ const LIVE = ["snotel", "nws", "models", "resort", "daily_snow", "avalanche", "c
 function loadData() {
   let saved;
   const fromBuild = () => (saved ||= fetch("data.json?_=" + Date.now()).then((r) => r.json()));
-  return Promise.all(LIVE.map((k) => fetch(`live/${k}.json`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  return Promise.all(LIVE.map((k) => fetch(`live/${k}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((j) => ({ k, v: j.data, carried: j.carried ? j.at : null }))
     .catch(() => fromBuild().then((b) => ({ k, v: b[k], carried: b.generated })).catch(() => ({ k, v: { error: "unavailable" } })))))
     .then((parts) => {

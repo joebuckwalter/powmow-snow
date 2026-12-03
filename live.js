@@ -17,7 +17,7 @@ const MODELS = {
 const CM_PER_IN = 2.54, MM_PER_IN = 25.4, FT_PER_M = 3.28084;
 const TZ = "America/Denver";
 // Edge-cache seconds per source: roughly how often each one actually changes.
-const TTL = { snotel: 600, nws: 600, models: 1800, resort: 120, avalanche: 600, cams: 60 };
+export const TTL = { snotel: 600, nws: 600, models: 1800, resort: 120, avalanche: 600, cams: 60 };
 
 // ------------------------------------------------------------------ helpers
 const round = (x, n = 0) => { const f = 10 ** n; return Math.round((x + Number.EPSILON) * f) / f; };

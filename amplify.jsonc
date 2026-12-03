@@ -1,0 +1,9 @@
+{
+  "name": "powmow-snow",
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+  // Backend config (disabled for this --type; enable with `aws amplifygen3 local init --type fullstack`):
+  // "backend": {}
+}
